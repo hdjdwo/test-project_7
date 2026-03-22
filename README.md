@@ -1,73 +1,53 @@
-# React + TypeScript + Vite
+Установить зависимости:
+npm install
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Запустить проект в режиме разработки:
+npm run dev
 
-Currently, two official plugins are available:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+# 🛒 React Shop Project
 
-## React Compiler
+Интерактивный интернет-магазин с динамической фильтрацией, каталогом товаров и детальными страницами. Проект построен на современном стеке с упором на производительность и кэширование данных.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🚀 Стек технологий
 
-## Expanding the ESLint configuration
+* **Framework:** [React 18](https://reactjs.org/) (Vite)
+* **Language:** [TypeScript](https://www.typescriptlang.org/)
+* **UI Library:** [Ant Design 5](https://ant.design/)
+* **Data Fetching:** [TanStack Query v5](https://tanstack.com/query/latest) (React Query)
+* **Routing:** [React Router DOM v6](https://reactrouter.com/)
+* **Styling:** CSS Modules / Ant Design Tokens
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+---
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## 🛠 Реализованный функционал
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### 1. Умный каталог и фильтрация
+Вся логика фильтрации вынесена в `useMemo`, что позволяет обрабатывать массив данных без лишних рендеров и лагов интерфейса.
+* **Dynamic Categories:** Список категорий формируется автоматически на основе полученных данных из API.
+* **Price Range:** Слайдер цен с автоматическим определением Min/Max границ из текущего пула товаров.
+* **Search & Rating:** Поиск по подстроке в реальном времени и фильтрация товаров с высоким рейтингом (4+ звезды).
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+### 2. Гибкая сортировка
+Реализована кастомная логика сортировки через `Array.prototype.sort()`:
+* По алфавиту (localeCompare).
+* По цене (Ascending/Descending).
+* По популярности (количество заказов/отзывов).
+* По среднему баллу рейтинга.
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### 3. Работа с данными (TanStack Query)
+* **Кэширование:** Данные о товарах кэшируются в памяти, что исключает повторные запросы при навигации "Назад/Вперед".
+* **Кастомные хуки:** Логика запросов вынесена в `useProducts` и `useProduct(id)`, разделяя UI и слои данных.
+* **Stale Time:** Настроено время жизни кэша для оптимизации нагрузки на API.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### 4. Роутинг
+* Полноценное SPA с динамическими путями (`/product/:id`).
+* Обработка несуществующих маршрутов и состояний ошибки (404/Error Boundary).
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+---
+
+## 📦 Установка и запуск
+
+1. Клонировать репозиторий:
+   ```bash
+   git clone [https://github.com/your-username/your-repo-name.git](https://github.com/your-username/your-repo-name.git)
